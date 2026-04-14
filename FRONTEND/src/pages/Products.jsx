@@ -29,6 +29,7 @@ export default function Products() {
   const category = searchParams.get("category") || "all";
   const sort = searchParams.get("sort") || "newest";
   const priceRange = Number(searchParams.get("price")) || 0;
+  const search = searchParams.get("search") || "";
 
   useEffect(() => {
     const fetchProducts = async () => {
@@ -36,6 +37,7 @@ export default function Products() {
       setError(null);
       try {
         const params = {};
+        if (search) params.search = search;
         if (sort && sort !== "newest") params.sort = sort;
         if (category !== "all") params.category = category;
         if (priceRanges[priceRange]) {
@@ -55,7 +57,7 @@ export default function Products() {
       }
     };
     fetchProducts();
-  }, [category, sort, priceRange]);
+  }, [category, sort, priceRange, search]);
 
   const updateFilter = (key, value) => {
     const params = new URLSearchParams(searchParams);
@@ -68,7 +70,9 @@ export default function Products() {
   };
 
   const categoryLabel =
-    category === "all"
+    search
+      ? `Search results for "${search}"`
+      : category === "all"
       ? "All Products"
       : category.charAt(0).toUpperCase() + category.slice(1);
 
